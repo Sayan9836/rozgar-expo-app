@@ -1,0 +1,33 @@
+{
+    "common": {
+        "continue": "Continue",
+        "finish": "Finish Setup",
+        "back": "Back"
+    },
+    "language": {
+        "title": "Select Language",
+        "subtitle": "Choose your preferred language"
+    },
+    "inventoryOptions": {
+        "title": "Add Inventory",
+        "subtitle": "Choose how you want to add items",
+        "paperScan": "Scan Paper List",
+        "paperScanDesc": "Take a photo of your written list",
+        "voiceAdd": "Voice Add",
+        "voiceAddDesc": "Just speak to add items",
+        "manualEntry": "Manual Entry",
+        "manualEntryDesc": "Type item name and price"
+    },
+    "paperScan": {
+        "title": "Scan List",
+        "permissionDenied": "We need camera permission to scan your list.",
+        "grantPermission": "Grant Permission",
+        "retake": "Retake",
+        "processing": "Processing..."
+    },
+    "inventorySetup": {
+        "title": "Quick Setup",
+        "subtitle": "Tap the items you sell in your shop.",
+        "itemsSelected": "{{count}} items selected"
+    }
+}

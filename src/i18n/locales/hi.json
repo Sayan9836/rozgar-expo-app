@@ -1,0 +1,33 @@
+{
+    "common": {
+        "continue": "आगे बढ़ें",
+        "finish": "सेटअप पूरा करें",
+        "back": "पीछे"
+    },
+    "language": {
+        "title": "भाषा चुनें",
+        "subtitle": "अपनी पसंदीदा भाषा चुनें"
+    },
+    "inventoryOptions": {
+        "title": "सामान जोड़ें",
+        "subtitle": "चुनें कि आप सामान कैसे जोड़ना चाहते हैं",
+        "paperScan": "कागज की सूची स्कैन करें",
+        "paperScanDesc": "अपनी लिखित सूची की फोटो लें",
+        "voiceAdd": "बोलकर जोड़ें",
+        "voiceAddDesc": "बस बोलकर सामान जोड़ें",
+        "manualEntry": "मैन्युअल एंट्री",
+        "manualEntryDesc": "आइटम का नाम और कीमत टाइप करें"
+    },
+    "paperScan": {
+        "title": "लिस्ट स्कैन करें",
+        "permissionDenied": "लिस्ट स्कैन करने के लिए हमें कैमरे की अनुमति चाहिए।",
+        "grantPermission": "अनुमति दें",
+        "retake": "फिर से लें",
+        "processing": "प्रोसेस हो रहा है..."
+    },
+    "inventorySetup": {
+        "title": "त्वरित सेटअप",
+        "subtitle": "आप अपनी दुकान में जो सामान बेचते हैं, उस पर टैप करें।",
+        "itemsSelected": "{{count}} आइटम चुने गए"
+    }
+}
