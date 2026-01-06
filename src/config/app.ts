@@ -1,5 +1,5 @@
 // API configuration
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://192.168.0.101:3000';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://192.168.0.113:3000';
 
 // Google Sign-In configuration
 // You need to add the Web Client ID from Google Cloud Console

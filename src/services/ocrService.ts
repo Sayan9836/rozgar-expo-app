@@ -7,6 +7,9 @@ export interface ScannedItem {
     name: string;
     quantity: number;
     price: number;
+    productQuantity: number;  // e.g., 250 for "250g"
+    unit: string;             // e.g., "g", "kg", "ml", "L", "pcs"
+    category: string;
 }
 
 export const processPaperList = async (imageUri: string): Promise<ScannedItem[]> => {
@@ -25,12 +28,31 @@ export const processPaperList = async (imageUri: string): Promise<ScannedItem[]>
 
         console.log('✅ Image converted to Base64, size:', base64Image.length);
 
+        const systemPrompt = `You are an inventory assistant for Indian Kirana stores. Extract items from the handwritten list in the image.
+
+Return ONLY a JSON array with objects containing:
+- "name": string (product name without quantity/unit, e.g., "Milk" not "Milk 500ml")
+- "quantity": number (how many units the shop owner has)
+- "price": number (price per unit in rupees)
+- "productQuantity": number (the size/amount per unit, e.g., 500 for "500ml milk", 1 for "Eggs")
+- "unit": string (one of: "g", "kg", "ml", "L", "pcs")
+- "category": string (one of: "Dairy", "Bakery", "Snacks", "Grocery", "Other")
+
+Examples:
+- "Amul Milk 500ml" → name: "Amul Milk", productQuantity: 500, unit: "ml", category: "Dairy"
+- "Tea 250g" → name: "Tea", productQuantity: 250, unit: "g", category: "Grocery"
+- "Eggs" → name: "Eggs", productQuantity: 1, unit: "pcs", category: "Dairy"
+
+If a field is unreadable, use reasonable defaults (productQuantity: 1, unit: "pcs", category: "Other").
+If you cannot find ANY inventory items, respond with a brief sentence explaining why.
+Do not include markdown formatting.`;
+
         const payload = {
             model: process.env.EXPO_PUBLIC_OCR_MODEL,
             messages: [
                 {
                     role: "system",
-                    content: "You are an inventory assistant. Extract items from the handwritten list in the image. Return ONLY a JSON array with objects containing 'name' (string), 'quantity' (number), and 'price' (number). If any field is missing or unreadable, set it to null. If you cannot find ANY valid inventory items, respond with a single brief sentence explaining why (e.g., 'Image is too blurry' or 'No inventory list visible' or 'Image shows a computer screen'). Keep error messages under 50 words. Do not include markdown formatting."
+                    content: systemPrompt
                 },
                 {
                     role: "user",
@@ -46,7 +68,7 @@ export const processPaperList = async (imageUri: string): Promise<ScannedItem[]>
                     ]
                 }
             ],
-            max_tokens: 1000,
+            max_tokens: 1500,
         };
 
         console.log('🚀 Sending request to OpenAI API...');

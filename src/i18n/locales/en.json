@@ -2,7 +2,8 @@
     "common": {
         "continue": "Continue",
         "finish": "Finish Setup",
-        "back": "Back"
+        "back": "Back",
+        "language": "Language"
     },
     "language": {
         "title": "Select Language",

@@ -84,8 +84,8 @@ export const PaperScanScreen = ({ navigation }: any) => {
                     ]
                 );
             } else {
-                Alert.alert("Success", `Found ${items.length} items!`);
-                // TODO: Navigate to Review Screen with 'items'
+                // Navigate to Inventory with scanned items
+                navigation.navigate('Inventory', { scannedItems: items });
             }
         } catch (error: any) {
             // Show the AI's explanation or a generic error

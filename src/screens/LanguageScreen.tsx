@@ -3,9 +3,12 @@ import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuthStore } from '../store/useAuthStore';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
+
+export const LANGUAGE_STORAGE_KEY = '@rozgar_language';
 
 const LANGUAGES = [
     { id: 'en', name: 'English', nativeName: 'English' },
@@ -20,7 +23,7 @@ const LANGUAGES = [
 
 export const LanguageScreen = ({ navigation }: any) => {
     const { t, i18n } = useTranslation();
-    const [selectedLang, setSelectedLang] = useState<string | null>(null);
+    const [selectedLang, setSelectedLang] = useState<string | null>(i18n.language || null);
     const signOut = useAuthStore((state) => state.signOut);
 
     const handleLogout = async () => {
@@ -30,7 +33,8 @@ export const LanguageScreen = ({ navigation }: any) => {
     const handleContinue = async () => {
         if (selectedLang) {
             await i18n.changeLanguage(selectedLang);
-            (navigation as any).navigate('InventoryOptions');
+            await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, selectedLang);
+            (navigation as any).replace('InventoryOptions');
         }
     };
 

@@ -2,7 +2,8 @@
     "common": {
         "continue": "आगे बढ़ें",
         "finish": "सेटअप पूरा करें",
-        "back": "पीछे"
+        "back": "पीछे",
+        "language": "भाषा"
     },
     "language": {
         "title": "भाषा चुनें",

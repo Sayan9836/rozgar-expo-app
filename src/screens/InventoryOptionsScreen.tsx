@@ -13,20 +13,26 @@ export const InventoryOptionsScreen = ({ navigation }: any) => {
         console.log('Selected Option:', option);
         if (option === 'PaperScan') {
             (navigation as any).navigate('PaperScan');
+        } else if (option === 'ManualEntry') {
+            // Navigate to Inventory screen for manual entry
+            (navigation as any).navigate('Inventory');
+        } else if (option === 'Skip') {
+            // Skip to Quick Sale with sample products
+            (navigation as any).navigate('QuickSale');
         }
-        // TODO: Navigate to other flows
+        // TODO: Navigate to VoiceAdd flow
     };
 
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={styles.backButton}
+                    onPress={() => navigation.navigate('Language')}
+                    style={styles.languageButton}
                     hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
-                    <MaterialCommunityIcons name="arrow-left" size={24} color={colors.primary} />
-                    <Text style={styles.backButtonText}>{t('common.back')}</Text>
+                    <MaterialCommunityIcons name="translate" size={22} color={colors.primary} />
+                    <Text style={styles.languageButtonText}>{t('common.language')}</Text>
                 </TouchableOpacity>
                 <Text style={styles.title}>{t('inventoryOptions.title')}</Text>
                 <Text style={styles.subtitle}>{t('inventoryOptions.subtitle')}</Text>
@@ -48,20 +54,18 @@ export const InventoryOptionsScreen = ({ navigation }: any) => {
                     </View>
                 </TouchableOpacity>
 
-                {/* Option 2: Voice Add */}
-                <TouchableOpacity
-                    style={styles.optionCard}
-                    onPress={() => handleOptionSelect('VoiceAdd')}
-                    activeOpacity={0.8}
-                >
-                    <View style={[styles.iconPlaceholder, { backgroundColor: '#E8F5E9' }]}>
-                        <MaterialCommunityIcons name="microphone-outline" size={32} color="#388E3C" />
+                {/* Option 2: Voice Add - DISABLED */}
+                <View style={[styles.optionCard, styles.optionCardDisabled]}>
+                    <View style={[styles.iconPlaceholder, { backgroundColor: '#E8E8E8' }]}>
+                        <MaterialCommunityIcons name="microphone-outline" size={32} color="#999" />
                     </View>
                     <View style={styles.textContainer}>
-                        <Text style={styles.optionTitle}>{t('inventoryOptions.voiceAdd')}</Text>
-                        <Text style={styles.optionDesc}>{t('inventoryOptions.voiceAddDesc')}</Text>
+                        <Text style={[styles.optionTitle, styles.optionTitleDisabled]}>
+                            {t('inventoryOptions.voiceAdd')}
+                        </Text>
+                        <Text style={styles.optionDescDisabled}>Coming Soon</Text>
                     </View>
-                </TouchableOpacity>
+                </View>
 
                 {/* Option 3: Manual Entry */}
                 <TouchableOpacity
@@ -77,6 +81,26 @@ export const InventoryOptionsScreen = ({ navigation }: any) => {
                         <Text style={styles.optionDesc}>{t('inventoryOptions.manualEntryDesc')}</Text>
                     </View>
                 </TouchableOpacity>
+
+                {/* View Inventory Button */}
+                <TouchableOpacity
+                    style={styles.viewInventoryButton}
+                    onPress={() => navigation.navigate('Inventory')}
+                    activeOpacity={0.8}
+                >
+                    <MaterialCommunityIcons name="package-variant" size={20} color="#FFFFFF" />
+                    <Text style={styles.viewInventoryText}>View My Inventory</Text>
+                </TouchableOpacity>
+
+                {/* Go to Sale Button */}
+                <TouchableOpacity
+                    style={styles.goToSaleButton}
+                    onPress={() => navigation.navigate('QuickSale')}
+                    activeOpacity={0.8}
+                >
+                    <MaterialCommunityIcons name="cart" size={20} color={colors.primary} />
+                    <Text style={styles.goToSaleText}>Already added? Go to Sale →</Text>
+                </TouchableOpacity>
             </View>
         </SafeAreaView>
     );
@@ -90,6 +114,22 @@ const styles = StyleSheet.create({
     header: {
         padding: 24,
         paddingTop: 20, // Adjusted padding
+    },
+    languageButton: {
+        marginBottom: 24,
+        alignSelf: 'flex-start',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        paddingVertical: 6,
+        paddingHorizontal: 10,
+        backgroundColor: 'rgba(233, 69, 96, 0.1)',
+        borderRadius: 8,
+    },
+    languageButtonText: {
+        fontSize: typography.sizes.caption,
+        color: colors.primary,
+        fontWeight: typography.weights.medium,
     },
     backButton: {
         marginBottom: 24, // Increased spacing
@@ -146,5 +186,60 @@ const styles = StyleSheet.create({
     optionDesc: {
         fontSize: typography.sizes.caption,
         color: colors.textSecondary,
+    },
+    optionCardDisabled: {
+        opacity: 0.6,
+    },
+    optionTitleDisabled: {
+        color: colors.textSecondary,
+    },
+    optionDescDisabled: {
+        fontSize: typography.sizes.caption,
+        color: '#999',
+        fontStyle: 'italic',
+    },
+    skipButton: {
+        marginTop: 16,
+        paddingVertical: 14,
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 12,
+        borderStyle: 'dashed',
+    },
+    skipButtonText: {
+        color: colors.textSecondary,
+        fontSize: typography.sizes.body,
+    },
+    viewInventoryButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 24,
+        paddingVertical: 16,
+        backgroundColor: colors.primary,
+        borderRadius: 12,
+        gap: 8,
+    },
+    viewInventoryText: {
+        color: '#FFFFFF',
+        fontSize: typography.sizes.body,
+        fontWeight: typography.weights.bold,
+    },
+    goToSaleButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 16,
+        paddingVertical: 14,
+        borderWidth: 1,
+        borderColor: colors.primary,
+        borderRadius: 12,
+        gap: 8,
+    },
+    goToSaleText: {
+        color: colors.primary,
+        fontSize: typography.sizes.body,
+        fontWeight: typography.weights.medium,
     },
 });
